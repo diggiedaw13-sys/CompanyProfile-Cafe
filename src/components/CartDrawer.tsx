@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Flame,
@@ -173,9 +174,13 @@ export function CartDrawer({
                           className="p-4 rounded-xl bg-espresso-surface border border-[rgba(244,239,234,0.10)] space-y-3.5"
                         >
                           <div className="flex gap-3.5">
-                            <img
+                            <Image
                               src={entry.item.image}
                               alt={entry.item.name}
+                              width={64}
+                              height={64}
+                              sizes="64px"
+                              quality={75}
                               className="w-16 h-16 rounded-lg object-cover shrink-0 border border-[rgba(244,239,234,0.10)]"
                             />
                             <div className="flex-1 min-w-0">

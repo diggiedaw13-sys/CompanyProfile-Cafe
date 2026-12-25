@@ -49,3 +49,23 @@
   filter: grayscale(100%) invert(92%) contrast(90%) sepia(22%) hue-rotate(340deg)
     brightness(88%);
 }
+
+/* Zero-JS, LCP-safe subtle hero entrance (opacity stays 1 from frame 0) */
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-rise {
+    animation: none;
+  }
+}

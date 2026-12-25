@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Car, MoonStar, PlugZap, Wifi } from "lucide-react";
 import { SPACES } from "@/data/kala";
@@ -55,13 +56,13 @@ export function SpacesSection() {
               className="group rounded-xl overflow-hidden bg-espresso-surface border border-[rgba(244,239,234,0.10)] hover:border-caramel/40 transition-colors duration-300 flex flex-col"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-espresso">
-                <img
+                <Image
                   src={space.image}
                   alt={`${space.title} Kala Roastery Bandung — ${space.description}`}
                   width={1200}
                   height={900}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(max-width: 767px) 100vw, 390px"
+                  quality={80}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#211B18] via-transparent to-[#161210]/30" />

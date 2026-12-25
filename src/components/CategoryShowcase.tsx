@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { CATEGORY_SHOWCASE, type MenuCategory } from "@/data/kala";
@@ -98,14 +99,13 @@ export function CategoryShowcase({ onSelectCategory }: CategoryShowcaseProps) {
                     }`}
                     aria-hidden="true"
                   >
-                    <img
+                    <Image
                       src={cat.image}
                       alt=""
-                      width={900}
-                      height={1200}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 310px"
+                      quality={78}
+                      className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#161210] via-[#161210]/70 to-[#161210]/45" />
                   </div>

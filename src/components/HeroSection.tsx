@@ -1,9 +1,10 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
+import Image from "next/image";
 import { ChevronsDown, Star } from "lucide-react";
 import { PillButton } from "./PillButton";
+
+const HERO_IMAGE_SIZES =
+  "(max-width: 639px) 142vw, (max-width: 1280px) calc(100vw - 64px), 1216px";
 
 export function HeroSection() {
   return (
@@ -20,12 +21,7 @@ export function HeroSection() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative">
         {/* Top Asymmetric Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-          <motion.div
-            initial={{ y: 14 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-8 relative z-20"
-          >
+          <div className="lg:col-span-8 relative z-20 animate-hero-rise">
             <div className="flex items-center gap-3.5 mb-6">
               <span
                 aria-hidden="true"
@@ -61,7 +57,7 @@ export function HeroSection() {
                 <span>Kenali Filosofi Kami</span>
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Mobile / Tablet Scroll Cue (Desktop version sits beside the pop-out coffee glass below) */}
           <div className="flex lg:hidden items-center justify-between gap-4 pt-2">
@@ -84,12 +80,7 @@ export function HeroSection() {
         </div>
 
         {/* Bottom Cinematic Breakout Band — Iced Coffee Glass Rising Out of the Card */}
-        <motion.div
-          initial={{ y: 16 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 sm:mt-10 lg:-mt-8 relative"
-        >
+        <div className="mt-8 sm:mt-10 lg:-mt-8 relative animate-hero-rise">
           {/* Headroom wrapper reserves vertical space for the protruding top of the glass */}
           <div className="relative pt-[25%] sm:pt-[18%]">
             {/* Warm subtle studio glow behind the popping-out coffee glass */}
@@ -124,15 +115,17 @@ export function HeroSection() {
               <div className="w-[142%] -ml-[26%] sm:w-full sm:ml-0">
                 {/* Pixel-locked Stage: height equals exact card height so pop-out stays 100% aligned */}
                 <div className="relative w-full">
-                  {/* Horizontal Card / Band (1440 x 470) */}
+                  {/* Horizontal Card / Band (2880 x 940 — served as responsive AVIF/WebP via next/image) */}
                   <div className="relative w-full aspect-[1440/470] rounded-none sm:rounded-2xl overflow-hidden shadow-editorial bg-espresso-surface sm:ring-1 sm:ring-inset sm:ring-[rgba(244,239,234,0.14)] z-10">
-                    <img
+                    <Image
                       src="/images/hero-coffee-band.webp"
                       alt="Racikan es kopi susu signature khas Kala Roastery Bandung di atas meja kayu hangat"
                       width={2880}
                       height={940}
+                      sizes={HERO_IMAGE_SIZES}
+                      quality={85}
+                      priority
                       fetchPriority="high"
-                      decoding="sync"
                       className="w-full h-full object-cover block"
                     />
 
@@ -179,14 +172,16 @@ export function HeroSection() {
 
                   {/* Pop-Out Upper Coffee Glass — Breaks Seamlessly Above the Top Border of the Card */}
                   {/* Band height = 940px (2x Retina), overlap = 28px -> bottom offset = (1 - 28/940)*100% = 97.0213% */}
-                  <img
+                  <Image
                     src="/images/hero-coffee-popout.webp"
                     alt=""
                     aria-hidden="true"
                     width={2880}
                     height={548}
+                    sizes={HERO_IMAGE_SIZES}
+                    quality={90}
+                    priority
                     fetchPriority="high"
-                    decoding="sync"
                     className="pointer-events-none select-none absolute left-0 w-full h-auto z-20"
                     style={{ bottom: "97.0213%" }}
                   />
@@ -217,7 +212,7 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

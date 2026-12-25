@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { STORY_METRICS } from "@/data/kala";
 import { TopographicContourBg } from "./BrandSvg";
@@ -24,13 +25,13 @@ export function StorySection() {
           >
             <div className="relative rounded-xl overflow-hidden border border-[rgba(244,239,234,0.10)] shadow-editorial bg-espresso-surface">
               <div className="aspect-[4/5] w-full overflow-hidden">
-                <img
+                <Image
                   src="/images/barista-pourover.webp"
                   alt="Barista Kala Roastery Bandung menuangkan air panas perlahan pada seduhan manual V60"
                   width={960}
                   height={1200}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(max-width: 1023px) 100vw, 500px"
+                  quality={80}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#161210]/85 via-transparent to-transparent" />

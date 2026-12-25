@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion, type Variants } from "framer-motion";
 import { Check, Plus, ShoppingBag } from "lucide-react";
 import {
@@ -230,13 +231,13 @@ export function MenuSection({
                       <div>
                         {/* Photo Thumbnail */}
                         <div className="relative aspect-[4/3] overflow-hidden bg-espresso">
-                          <img
+                          <Image
                             src={item.image}
                             alt={`${item.name} — ${item.notes} di Kala Roastery Bandung`}
                             width={800}
                             height={600}
-                            loading="lazy"
-                            decoding="async"
+                            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 290px"
+                            quality={80}
                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-espresso-surface/80 via-transparent to-transparent" />
