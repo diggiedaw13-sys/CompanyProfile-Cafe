@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #161210;
+    --bg-surface: #211b18;
+    --border-subtle: rgba(244, 239, 234, 0.1);
+    --text-primary: #f4efea;
+    --text-muted: #a6998e;
+    --accent-caramel: #d49b6a;
+    --accent-caramel-hover: #b87d4b;
+  }
+
+  html {
+    background-color: #161210;
+    color: #f4efea;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #161210;
+    color: #f4efea;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #161210;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2622;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #483932;
+}
+
+/* Dark warm editorial map filter */
+.kala-map-filter {
+  filter: grayscale(100%) invert(92%) contrast(90%) sepia(22%) hue-rotate(340deg)
+    brightness(88%);
+}
